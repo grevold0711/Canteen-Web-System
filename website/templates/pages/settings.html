@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings | Food Ordering System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+/* Header */
+.header {
+    background: #1b5e20;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 30%;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar div {
+    padding: 15px 15px 15px 35px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Hover */
+.sidebar div:hover {
+    background: #fff9c4;
+    color: #f57f17;
+}
+
+/* Arrow */
+.sidebar div::before {
+    content: "➤";
+    position: absolute;
+    left: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.sidebar div:hover::before {
+    opacity: 1;
+}
+
+/* Active */
+.sidebar div.active {
+    background: #ffeb3b;
+    font-weight: bold;
+    color: #000;
+}
+
+.sidebar div.active::before {
+    opacity: 1;
+}
+
+/* Content */
+.content {
+    width: 70%;
+    padding: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Profile */
+.profile-section {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    object-fit: cover;
+}
+
+/* Forms */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2e8b57;
+}
+
+.logout-btn:hover {
+    background: #b71c1c;
+}
+
+/* Subtitle */
+.subtitle{
+    text-align:center;
+    font-size:1rem;
+    color:#555;
+    margin-bottom:25px;
+}
+
+/* Toggle Switch Style */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.toggle-container span {
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 22px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #1b5e20;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* Terms Box */
+.terms-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.terms-box h3 {
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.terms-box p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Principal Letter Section */
+.principal-box {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.principal-box h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.principal-box p {
+    font-style: italic;
+    margin-bottom: 15px;
+    color: #333;
+}
+</style>
+
+<script>
+let isSignedUp = false;
+let isBusinessAccount = false;
+
+function showSection(sectionId, element) {
+
+    const sections = [
+        "account","accountType","businessAccount","password",
+        "notifications","language","help",
+        "terms","privacy","logout"
+    ];
+
+    sections.forEach(id =>
+        document.getElementById(id).classList.add("hidden")
+    );
+
+    document.getElementById(sectionId).classList.remove("hidden");
+
+    document.querySelectorAll(".sidebar div")
+        .forEach(item => item.classList.remove("active"));
+
+    element.classList.add("active");
+}
+
+// Profile picture preview
+function previewProfile(event) {
+    document.getElementById("profileImage").src =
+        URL.createObjectURL(event.target.files[0]);
+}
+
+// Role logic
+function handleRoleChange() {
+    const role = document.getElementById("role").value;
+    document.getElementById("studentFields").style.display =
+        role === "Teacher" ? "none" : "block";
+}
+
+// Business category logic
+function handleFoodCategoryChange() {
+    const category = document.getElementById("foodCategory").value;
+    document.getElementById("otherSpecify").style.display =
+        category === "Others" ? "block" : "none";
+}
+
+/* Step 1 Submit Business Info */
+function submitBusinessInfo() {
+
+    const stallName = document.getElementById("stallName").value;
+    const email = document.getElementById("businessEmail").value;
+    const pass = document.getElementById("businessPass").value;
+    const confirm = document.getElementById("businessConfirm").value;
+    const fileUpload = document.getElementById("principalLetter").value;
+
+    if (stallName === "" || email === "" || pass === "" || confirm === "") {
+        alert("Please fill up all business information.");
+        return;
+    }
+
+    if (pass !== confirm) {
+        alert("Password does not match.");
+        return;
+    }
+
+    if (!fileUpload) {
+        alert("Please attach the Letter from the Principal.");
+        return;
+    }
+
+    // show Terms & Conditions after submit
+    document.getElementById("termsSection").style.display = "block";
+
+    // hide submit button (optional)
+    document.getElementById("submitBusinessBtn").style.display = "none";
+
+    alert("Business info submitted! Please review Terms and Conditions.");
+}
+
+/* Step 2 Confirm and Register */
+function confirmBusinessRegister() {
+
+    const agree = document.getElementById("agreeTerms").checked;
+
+    if (!agree) {
+        alert("You must agree to the Terms and Conditions before creating an account.");
+        return;
+    }
+
+    isSignedUp = true;
+    isBusinessAccount = true;
+
+    // Hide Account Type option in sidebar
+    document.getElementById("sidebarAccountType").style.display = "none";
+
+    // Show logout option
+    document.getElementById("sidebarLogout").style.display = "block";
+
+    alert("Business Account Registered Successfully!");
+}
+
+// Student/Teacher signup simulation
+function signupUser() {
+    isSignedUp = true;
+    document.getElementById("sidebarLogout").style.display = "block";
+    alert("Account Updated / Saved Successfully!");
+}
+</script>
+</head>
+
+<body>
+
+<div class="header">Settings</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="active" onclick="showSection('account', this)">Account Settings</div>
+
+    <div id="sidebarAccountType" onclick="showSection('accountType', this)">Account Type</div>
+
+    <div onclick="showSection('businessAccount', this)">Business Account</div>
+
+    <div onclick="showSection('password', this)">Change Password</div>
+    <div onclick="showSection('notifications', this)">Notification Settings</div>
+    
+    <div onclick="showSection('help', this)">Help & Support</div>
+    <div onclick="showSection('terms', this)">Terms & Conditions</div>
+    <div onclick="showSection('privacy', this)">Privacy Policy</div>
+
+    <!-- Logout should appear only after signup -->
+    <div id="sidebarLogout" style="display:none;" onclick="showSection('logout', this)">Logout</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- Account -->
+<div id="account">
+    <h2>Account Settings</h2>
+
+    <div class="profile-section">
+        <img id="profileImage" class="profile-pic"
+        src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+        <circle cx='50' cy='35' r='20' fill='%23999'/>
+        <circle cx='50' cy='100' r='35' fill='%23999'/>
+        </svg>">
+
+        <div>
+            <label>Profile Picture</label>
+            <input type="file" accept="image/*" hidden onchange="previewProfile(event)">
+            <button onclick="this.previousElementSibling.click()">Change Profile</button>
+        </div>
+    </div>
+
+    <label>Full Name</label>
+    <input type="text">
+
+    <label>Email</label>
+    <input type="email">
+
+    <button onclick="signupUser()">Update Account</button>
+</div>
+
+<!-- Account Type -->
+<div id="accountType" class="hidden">
+    <h2>Account Type</h2>
+
+    <label>Role</label>
+    <select id="role" onchange="handleRoleChange()">
+        <option>Student</option>
+        <option>Teacher</option>
+    </select>
+
+    <div id="studentFields">
+        <label>Student ID</label>
+        <input type="text">
+
+        <label>Year Level</label>
+        <input type="text">
+    </div>
+
+    <button onclick="signupUser()">Save</button>
+</div>
+
+<!-- Business Account -->
+<div id="businessAccount" class="hidden">
+    <h2>Business Account</h2>
+
+    <label>Name of Stall</label>
+    <input id="stallName" type="text" placeholder="Enter stall name">
+
+    <label>Type of Food You Sell</label>
+    <select id="foodCategory" onchange="handleFoodCategoryChange()">
+        <option>Rice Meal</option>
+        <option>Snacks</option>
+        <option>Drinks</option>
+        <option>Coffee</option>
+        <option>Desserts</option>
+        <option>Others</option>
+    </select>
+
+    <div id="otherSpecify" style="display:none;">
+        <label>Please Specify</label>
+        <input type="text" placeholder="Specify food type">
+    </div>
+
+    <label>Email</label>
+    <input id="businessEmail" type="email" placeholder="Enter business email">
+
+    <label>Password</label>
+    <input id="businessPass" type="password" placeholder="Enter password">
+
+    <label>Confirm Password</label>
+    <input id="businessConfirm" type="password" placeholder="Confirm password">
+
+    <!-- Letter from Principal -->
+    <div class="principal-box">
+        <h3>Letter from the Principal</h3>
+        <p>*Your eligibility to sell in our school canteen is demonstrated by this.*</p>
+
+        <input id="principalLetter" type="file" accept=".pdf,.doc,.docx,.jpg,.png">
+    </div>
+
+    <!-- Submit button (Step 1) -->
+    <button id="submitBusinessBtn" onclick="submitBusinessInfo()">Create Business Account</button>
+
+    <!-- Terms appear after submit -->
+    <div id="termsSection" style="display:none;">
+        <div class="terms-box">
+            <h3>Terms and Conditions</h3>
+            <p>By registering as a vendor in the School Canteen Food Ordering System, you agree to the following terms.</p> 
+<h4>I. Vendor Authorization</h4> 
+<p>Only approved vendors with proper authorization from the school administration are allowed to operate within the system.</p> 
+<h4>II. Order Fulfillment</h4> 
+<p>Vendors are responsible for preparing orders accurately and on time based on orders received through the system.</p> 
+<h4>III. Data Privacy</h4> <p>Vendor information will be used solely for system operations and will be protected under the school’s Data Privacy Policy.</p>
+
+
+        </div>
+
+        <div class="toggle-container">
+            <span>I have read and agree to the Terms and Conditions</span>
+            <label class="switch">
+                <input id="agreeTerms" type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button onclick="confirmBusinessRegister()">Confirm & Register</button>
+    </div>
+</div>
+
+<!-- Password -->
+<div id="password" class="hidden">
+    <h2>Change Password</h2>
+    <input type="password" placeholder="Current Password">
+    <input type="password" placeholder="New Password">
+    <input type="password" placeholder="Confirm Password">
+    <button onclick="signupUser()">Update</button>
+</div>
+
+<!-- Notifications -->
+<div id="notifications" class="hidden">
+    <h2>Notification Settings</h2>
+
+    <div class="toggle-container">
+        <span>Order updates</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-container">
+        <span>Order ready</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-container">
+        <span>Announcements</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button onclick="signupUser()">Save</button>
+</div>
+
+<!-- Language -->
+<div id="language" class="hidden">
+    <h2>Language</h2>
+    <select>
+        <option>English</option>
+        <option>Filipino</option>
+    </select>
+</div>
+
+<!-- Help -->
+<div id="help" class="hidden">
+    <h2>Help & Support</h2>
+    <p>Email: canteen@school.edu</p>
+    <p>8:00 AM – 4:00 PM</p>
+</div>
+
+<!-- Terms -->
+<div id="terms" class="hidden">
+    <h2>Terms & Conditions</h2>
+    <p>By accessing the FEU Roosevelt Marikina School Canteen Ordering System, you consent to the collection and use of your personal data strictly for official school and canteen operations. Your information will be used for food ordering, delivery coordination, and service improvement within the school premises only. All data is handled responsibly and confidentially. Unauthorized access, misuse, or manipulation of this system is prohibited and subject to disciplinary action under school policies.</p>
+</div>
+
+<!-- Privacy -->
+<div id="privacy" class="hidden">
+    <h2>Privacy Policy</h2>
+    <p>We collect and use personal information only to process and manage food orders within the system. All user data is kept secure and will not be shared with unauthorized parties. We are committed to protecting your privacy and ensuring that your information is used responsibly. By using this system, you agree to this privacy policy.</p>
+</div>
+
+<!-- Logout -->
+<div id="logout" class="hidden">
+    <h2>Logout</h2>
+    <button class="logout-btn">Logout</button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
+
+

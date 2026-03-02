@@ -1,0 +1,117 @@
+
+:root {
+  --primaryColor:  #1b5e20; /* Dark green */
+  --secondaryColor: #ffc107; /* Yellow */
+  --whiteColor: #fff;
+  --blackColor: #222;
+  --softGreenColor: #d9f2ee;
+  --inputBg:(--softGreenColor);
+}
+ 
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Google Sans Flex','Open Sans',sans-serif; }
+ 
+.main {
+  display: flex;
+  min-height: 100vh;
+  background: var(--softGreenColor);
+  justify-content: center;
+  align-items: center;
+}
+ 
+/* Form Containers */
+.form-container {
+  background: var(--whiteColor);
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 450px;
+}
+ 
+.form-container h2 {
+  font-size: 2.2rem;
+  color: var(--primaryColor);
+  margin-bottom: 30px;
+  text-align: center;
+}
+ 
+.form-container label {
+  display: block;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  margin-top: 15px;
+  color: var(--blackColor);
+}
+ 
+.form-container input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: var(--inputBg);
+}
+ 
+/* Buttons */
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primaryColor); /* Dark green */
+  color: var(--whiteColor);
+  transition: 0.3s ease;
+}
+ 
+button:hover {
+  background: var(--secondaryColor); /* Yellow on hover */
+  color: var(--blackColor);
+}
+ 
+button.secondary {
+  background: #555;
+  color: #fff;
+}
+ 
+.hidden { display: none; }
+ .menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Terms Page */
+#terms h2 {
+  font-size: 2rem;
+  color: var(--primaryColor);
+  margin-bottom: 20px;
+  text-align: center;
+}
+ 
+#terms p {
+  font-size: 1rem;
+  color: var(--blackColor);
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+ 
+#terms label {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  margin-top: 15px;
+}
+ 
+#terms input[type="checkbox"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+}
+ 
+#terms button {
+  margin-top: 20px;
+}

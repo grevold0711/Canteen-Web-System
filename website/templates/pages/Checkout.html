@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}Authenticate{% endblock %}{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/checkout.css') }}"dfer>
+{% endblock %}
+
+
+<div class="container">
+
+  <div class="header">
+    <h1>FEU School Canteen</h1>
+    <p>Official Order Receipt</p>
+  </div>
+
+  <div class="info">
+    <div><span>Receipt No.</span><span id="receiptNo"></span></div>
+    <div><span>Date & Time</span><span id="dateTime"></span></div>
+    <div><span>Payment Method</span><span id="paymentMethod"></span></div>
+  </div>
+
+  <div class="items" id="itemsList"></div>
+
+  <div class="item-row total">
+    <span>Total</span>
+    <span id="totalAmount"></span>
+  </div>
+
+  <div class="footer">
+    <p>Please present this receipt when claiming your order.</p>
+    <p>Thank you for ordering!</p>
+  </div>
+
+  <button class="accept-btn" onclick="acceptReceipt()">Accept</button>
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+{% endblock %}
+
+{% endblock %}

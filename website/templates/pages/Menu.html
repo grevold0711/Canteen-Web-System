@@ -1,0 +1,106 @@
+{% extends "base.html" %}{% block title %}Menu{% endblock %}
+
+{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/menu.css') }}">
+{% endblock %}
+
+<h2>FEU Canteen Menu</h2>
+<div class="detail-wrapper">
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/baconsilog.jpg') }}" alt="BaconSilog">
+    <div class="detail-desc">
+      <div>
+        <h4>BaconSilog</h4>
+        <p>₱80</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('BaconSilog',80)"></ion-icon>
+    </div>
+  </div>
+ 
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/shawarma_rice.jpg') }}" alt="Shawarma Rice" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Shawarma Rice</h4>
+        <p>₱85</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Shawarma Rice',85)"></ion-icon>
+    </div>
+  </div>
+ 
+  <div class="detail-card">
+      <img src="{{ url_for('static', filename='images/hungarian_rice.jpg') }}" alt="Hungarian Rice" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Hungarian Rice</h4>
+        <p>₱90</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Hungarian Rice',90)"></ion-icon>
+    </div>
+  </div>
+ 
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/classic_milktea.jpg') }}" alt="Classic Milk Tea" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Classic Milk Tea</h4>
+        <p>₱70</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Classic Milk Tea',70)"></ion-icon>
+    </div>
+  </div>
+ 
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/okinawa_milktea.jpg') }}" alt="Okinawa Milk Tea" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Okinawa Milk Tea</h4>
+        <p>₱85</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Okinawa Milk Tea',85)"></ion-icon>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/pizza.jpg') }}" alt="Pizza" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Pizza</h4>
+        <p>₱75</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Pizza',75)"></ion-icon>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/fries.jpg') }}" alt="Fries" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Fries</h4>
+        <p>₱49</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Fries',49)"></ion-icon>
+    </div>
+  </div>
+
+
+  <div class="detail-card">
+    <img src="{{ url_for('static', filename='images/burger.jpg') }}" alt="Burger" class="highlight-img" />
+    <div class="detail-desc">
+      <div>
+        <h4>Burger</h4>
+        <p>₱49</p>
+      </div>
+      <ion-icon class="add-cart" name="add-circle-outline" onclick="addToCart('Burger',49)"></ion-icon>
+    </div>
+ </div>
+</div>
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/menu.js') }}" defer></script>
+{% endblock %}
+
+{% endblock %}

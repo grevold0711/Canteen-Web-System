@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}Cart{% endblock %}
+
+{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/cart.css') }}"defer>
+{% endblock %}
+
+
+<div class="container">
+  <h1 class="page-title">Checkout</h1>
+ 
+  <h2>Order Summary</h2>
+  <ul class="order-list">
+    <li>Burger <span>₱49.00</span></li>
+    <li>Fries <span>₱49.00</span></li>
+    <li class="total">Total <span>₱98.00</span></li>
+  </ul>
+ 
+  <h2>Processing Time</h2>
+  <p>Estimated 10–15 minutes depending on the food ordered</p>
+ 
+  <h2>Payment Method</h2>
+  <div class="payment-options">
+    <button class="cash" onclick="selectPayment('Cash')">Cash</button>
+    <button class="gcash" onclick="selectPayment('GCash')">GCash</button>
+  </div>
+ 
+  <button class="place-order" onclick="placeOrder()">Place Order</button>
+</div>
+ 
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/cart.js') }}"defer></script>
+{% endblock %}
+
+{% endblock %}

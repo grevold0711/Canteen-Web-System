@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% block title %}Authenticate{% endblock %}{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/bills.css') }}"dref>
+{% endblock %}
+
+
+<div class="header">
+    <h1>Vendor Reports & Analytics</h1>
+    <p>School Canteen – Sales & Profit Overview</p>
+</div>
+ 
+<div class="filter">
+    <input type="date" id="date">
+    <button onclick="generateReport()">Generate Report</button>
+</div>
+ 
+<div class="cards">
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p id="orders">0</p>
+    </div>
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <p id="revenue">₱0</p>
+    </div>
+    <div class="card">
+        <h3>Canceled Orders</h3>
+        <p id="canceled">0</p>
+    </div>
+    <div class="card">
+        <h3>Net Profit</h3>
+        <p id="profit">₱0</p>
+    </div>
+</div>
+ 
+<div class="table-container">
+    <h2>Orders Report</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Student</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="reportTable"></tbody>
+    </table>
+ 
+    <div class="export">
+        <button onclick="alert('Exported as PDF')">Export PDF</button>
+        <button onclick="alert('Exported as Excel')">Export Excel</button>
+    </div>
+</div>
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/bills.js') }}"></script>
+{% endblock %}
+
+{% endblock %}

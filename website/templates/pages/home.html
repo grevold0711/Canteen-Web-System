@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Home - FEU Canteen{% endblock %}
+
+{% block content %}
+
+<!-- MAIN -->
+<div class="main">
+    <!-- NAVBAR -->
+    <div class="main-navbar">
+        <ion-icon class="menu-toggle" name="menu-outline" onclick="toggleMenu()"></ion-icon>
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Search menu...">
+            <button class="search-btn" onclick="searchMenu()">
+                <ion-icon name="search-outline"></ion-icon>
+                <span class="tooltip">Search</span>
+            </button>
+        </div>
+        <div class="profile">
+            <div class="cart" onclick="openCart()" onmouseover="showCartTooltip()" onmouseout="hideCartTooltip()">
+                <ion-icon name="cart-outline"></ion-icon>
+               <span id="cartTooltip" class="tooltip">0 items</span>
+               <span id="cartCount" class="cart-badge">0</span>
+            </div>
+            <div class="notification">
+                <ion-icon name="notifications-outline"></ion-icon>
+                <span class="tooltip">Notifications</span>
+                <span id="notifCount" class="notif-badge">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="main-highlight">
+        <div class="main-header">
+            <h2 class="main-title">Recommendations</h2>
+        </div>
+        <div class="highlight-wrapper">
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/burger.jpg') }}" alt="Burger" class="highlight-img" />
+                <span class="tooltip">Burger</span>
+                <div class="highlight-desc">
+                    <h4>Burger</h4>
+                    <p>₱49.00</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/fries.jpg') }}" alt="Fries" class="highlight-img" />
+                <span class="tooltip">Fries</span>
+                <div class="highlight-desc">
+                    <h4>Fries</h4>
+                    <p>₱49.00</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <img src="{{ url_for('static', filename='images/pizza.jpg') }}" alt="Pizza" class="highlight-img" />
+                <span class="tooltip">Pizza</span>
+                <div class="highlight-desc">
+                    <h4>Pizza</h4>
+                    <p>₱75.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MENU FILTERS -->
+    <div class="main-menus">
+        <h2 class="main-title">Stores</h2>
+        <div class="filter-wrapper">
+            <div class="filter-card">
+                <div class="filter-icon"><ion-icon name="restaurant-outline"></ion-icon></div>
+                <p>Store 1</p>
+            </div>
+            <div class="filter-card">
+                <div class="filter-icon"><ion-icon name="fast-food-outline"></ion-icon></div>
+                <p>Store 2</p>
+            </div>
+            <div class="filter-card">
+                <div class="filter-icon"><ion-icon name="fish-outline"></ion-icon></div>
+                <p>Store 3</p>
+            </div>
+            <div class="filter-card">
+                <div class="filter-icon"><ion-icon name="cafe-outline"></ion-icon></div>
+                <p>Store 4</p>
+            </div>
+            <div class="filter-card">
+                <div class="filter-icon"><ion-icon name="ice-cream-outline"></ion-icon></div>
+                <p>Store 5</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ORDER SELECTION -->
+    <h2 class="main-title">Choose Order</h2>
+    <div class="detail-wrapper">
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/burger.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Burger</h4>
+                    <p class="price">₱49.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart()"></ion-icon>
+            </div>
+        </div>
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/fries.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Fries</h4>
+                    <p class="price">₱49.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart()"></ion-icon>
+            </div>
+        </div>
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/pizza.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Pizza</h4>
+                    <p class="price">₱75.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart()"></ion-icon>
+            </div>
+        </div>
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/baconsilog.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Bacon Silog</h4>
+                    <p class="price">₱80.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart('Bacon Silog',80)"></ion-icon>
+            </div>
+        </div>
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/shawarma_rice.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Shawarma Rice</h4>
+                    <p class="price">₱85.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart('Shawarma Rice',85)"></ion-icon>
+            </div>
+        </div>
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/hungarian_rice.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Hungarian Rice</h4>
+                    <p class="price">₱90.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart('Hungarian Rice',90)"></ion-icon>
+            </div>
+        </div>
+         <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/classic_milktea.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Classic Milk Tea</h4>
+                    <p class="price">₱70.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart('Classic Milk Tea',70)"></ion-icon>
+            </div>
+        </div>
+             <div class="detail-card">
+            <img src="{{ url_for('static', filename='images/okinawa_milktea.jpg') }}" class="detail-img" />
+            <div class="detail-desc">
+                <div>
+                    <h4>Okinawa Milk Tea</h4>
+                    <p class="price">₱75.00</p>
+                </div>
+                <ion-icon name="add-circle-outline" class="add-cart" onclick="addToCart('Okinawa Milk Tea',75)"></ion-icon>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+{% endblock %}
+

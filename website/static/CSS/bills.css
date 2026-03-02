@@ -1,0 +1,118 @@
+:root {
+    --primary: #1b5e20;
+    --secondary: #ffeb3b;
+    --white: #ffffff;
+    --dark: #222;
+    --gray: #f2f2f2;
+}
+ 
+* {
+    box-sizing: border-box;
+    font-family: 'Google Sans Flex', 'Open Sans', sans-serif;
+}
+ 
+body {
+    margin: 0;
+    background: var(--gray);
+    padding: 30px;
+}
+ 
+/* HEADER */
+.header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+ 
+.header h1 {
+    margin: 0;
+}
+ 
+/* FILTER */
+.filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+ 
+.filter input, .filter button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+ 
+.filter button {
+    background: var(--primary);
+    color: var(--white);
+    cursor: pointer;
+}
+ 
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+ 
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+ 
+.card h3 {
+    margin: 0;
+    color: var(--primary);
+}
+ 
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+ 
+/* TABLE */
+.table-container {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+}
+ 
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+ 
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+ 
+th {
+    background: var(--primary);
+    color: var(--white);
+}
+ 
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+ 
+/* EXPORT */
+.export {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+ 
+.export button {
+    background: var(--secondary);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}

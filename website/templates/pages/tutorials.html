@@ -1,0 +1,121 @@
+{% extends "base.html" %}{% block title %}Authenticate{% endblock %}{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/tutorials.css') }}"dref>
+{% endblock %}
+
+<div class="header">
+    <h1>User Manual Guide</h1>
+    <p>Web-Based Food Ordering System for School Canteen</p>
+</div>
+
+<div class="container">
+
+<h2>INTRODUCTION</h2>
+<p>
+Welcome to the Web-Based Food Ordering System for School Canteen!
+This system allows students to order meals online, reduce waiting time,
+and ensure accurate order fulfillment.
+</p>
+
+<h2>LOG IN PAGE</h2>
+<ul>
+<li>Enter your email or username.</li>
+<li>Enter your password.</li>
+<li>Click <strong>“Log In”</strong>.</li>
+</ul>
+
+<div class="tutorial-img">
+     <img src="{{ url_for('static', filename='images/login.jpg') }}" alt="Login Page" class="highlight-img" />
+    <div class="caption">Figure 1. Log In Page Interface</div>
+</div>
+
+<h2>CREATE AN ACCOUNT PAGE</h2>
+<ul>
+<li>Enter your full name.</li>
+<li>Enter your grade and section.</li>
+<li>Create your username and password.</li>
+<li>Confirm your password.</li>
+<li>Agree to the Terms & Conditions.</li>
+<li>Click <strong>Create an Account</strong>.</li>
+</ul>
+
+<div class="tutorial-img">
+    <img src="{{ url_for('static', filename='images/createaccount.jpg') }}" alt="Create Account Page" class="highlight-img" />
+    <div class="caption">Figure 2. Account Registration Page</div>
+</div>
+
+<h2>HOMEPAGE</h2>
+<ul>
+<li><strong>Recommendation</strong> – Most bought foods.</li>
+<li><strong>Choose Order</strong> – All available foods.</li>
+<li><strong>Stores</strong> – Select food stalls.</li>
+</ul>
+
+<div class="tutorial-img">
+    <img src="{{ url_for('static', filename='images/homepage.jpg') }}" alt="Home Page"/>
+    <div class="caption">Figure 3. System Homepage</div>
+</div>
+
+<h3>Search and Sidebar</h3>
+<ul>
+<li>Use the search bar to find food or stalls.</li>
+<li>Access transactions, feedback, and settings via sidebar.</li>
+</ul>
+
+<div class="tutorial-img">
+    <img src="{{ url_for('static', filename='images/sidebar.jpg') }}" alt="Sidebar">
+    <div class="caption">Figure 4. Sidebar Navigation</div>
+</div>
+
+<h2>HOW TO ORDER</h2>
+<ul>
+<li>Select your preferred stall.</li>
+<li>Choose food items.</li>
+<li>Specify quantity.</li>
+</ul>
+
+<div class="tutorial-img">
+    <img src="{{ url_for('static', filename='images/order.jpg') }}" alt="Ordering">
+    <div class="caption">Figure 5. Selecting Food Items</div>
+</div>
+
+<h2>PLACING AN ORDER</h2>
+<ul>
+<li>Select payment method (Cash or GCash).</li>
+<li>Click <strong>Check Out</strong>.</li>
+<li>Review receipt and processing time.</li>
+<li>Pick up your order at the stall.</li>
+</ul>
+
+<div class="tutorial-img">
+    <img src="{{ url_for('static', filename='images/checkout.jpg') }}" alt="Checkout">
+    <div class="caption">Figure 6. Checkout Page</div>
+</div>
+
+<div class="tips">
+<h3>Tips for Students</h3>
+<ul>
+<li>Double-check your order before checkout.</li>
+<li>Pick up your order on time.</li>
+<li>Provide feedback to improve the system.</li>
+</ul>
+</div>
+
+<div class="support">
+<h3>Support</h3>
+<p>For assistance, send your concerns through the <strong>User Feedback</strong> section.</p>
+</div>
+
+<footer>
+© 2026 Web-Based Food Ordering System | User Manual
+</footer>
+
+</div>
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/tutorials.js') }}"></script>
+{% endblock %}
+
+{% endblock %}

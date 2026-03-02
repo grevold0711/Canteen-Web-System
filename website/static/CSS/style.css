@@ -1,0 +1,525 @@
+:root {
+    --primaryColor: #1b5e20;;
+    --secondaryColor: #ffc107;
+    --whiteColor: hsl(0, 0%, 100%);
+    --blackColor: #222;
+    --GreenColor: #1b5e20;;
+    --darkGreyColor: #a7a7a7;
+    --greyColor: #f5f5f5;
+    --lightGreenColor: #bcdfce;
+    
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Google Sans Flex', 'Open Sans', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: var(--lightGreenColor);
+}
+
+/* APP CONTAINER */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+/* SIDEBAR TOGGLE */
+.sidebar-toggle {
+    position: fixed;
+    top: 50%;
+    left: 250px; 
+    transform: translateY(-50%);
+    background-color: var(--primaryColor);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.3s ease, background-color 0.2s ease;
+}
+.sidebar.hidden + .sidebar-toggle {
+    left: -22px; /* half-visible */
+}
+.sidebar-toggle:hover {
+    color: var(--secondaryColor); 
+}
+
+.sidebar-toggle {
+    font-size: 28px;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--primaryColor);
+    color: var(--whiteColor);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+     transition: left 0.3s ease;
+}
+
+/* Hidden state */
+.sidebar.hidden {
+    left: -250px;
+}
+.sidebar h1 {
+    margin-bottom: 0rem;
+    text-align: center;
+ color: var(--whiteColor);
+}
+.sidebar-title {
+    font-family: 'Open Sans', sans-serif;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+/* show tooltip on hover */
+.cart:hover .tooltip,
+.user:hover .tooltip,
+.notification:hover .tooltip,
+.search:hover .tooltip {
+    display: block;
+}
+.sidebar-menus a,
+.sidebar-logout a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 5% 8%;
+    margin: 0.5rem 0;
+    text-decoration: none;
+    color: var(--whiteColor);
+    border-radius: 50px;
+}
+.sidebar-menus a:hover,
+.sidebar-logout a:hover {
+    background-color: var(--secondaryColor);
+}
+
+.sidebar-menus a ion-icon {
+    font-size: 20px;
+}
+/* MAIN CONTENT */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.flash-container {
+    margin-bottom: 15px;
+}
+.flash-wrapper {
+    position: fixed;
+    top: 0;
+    left: 250px; /* sidebar width */
+    width: calc(100% - 250px);
+    z-index: 1050;
+    padding: 10px 20px;
+}
+.flash {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.flash.warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.flash.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.flash.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+/* NAVBAR */
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* SEARCH BAR */
+.search {
+    display: flex;
+    align-items: center;
+    background-color: var(--whiteColor);
+    border-radius: 25px;
+    padding: 5px 10px;
+    width: 250px;
+    box-shadow: rgba(0,0,0,0.1) 0px 2px 4px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.search-btn {
+    background-color: var(--primaryColor);
+    border: none;
+    color: var(--whiteColor);
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn ion-icon {
+    font-size: 18px;
+}
+
+/* PROFILE + CART */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.cart, .user {
+    position: relative;
+    background-color: var(--whiteColor);
+    color: var(--primaryColor);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart:hover, .user:hover {
+    box-shadow: rgba(0,0,0,0.2) 0px 2px 8px;
+}
+
+.cart-badge, .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--secondaryColor);
+    color: var(--whiteColor);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Fix notification icon to match cart/user */
+.notification {
+    position: relative;
+    background-color: var(--whiteColor);
+    color: var(--primaryColor);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification:hover {
+    box-shadow: rgba(0,0,0,0.2) 0px 2px 8px;
+}
+
+/* Fix badge position for notification */
+.notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--secondaryColor);
+    color: var(--whiteColor);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* TOOLTIP (Hover text for items) */
+.tooltip {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--blackColor);
+    color: var(--whiteColor);
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    display: none;
+    z-index: 10;
+}
+
+/* Show tooltip on hover for cards and icons */
+.cart:hover .tooltip,
+.user:hover .tooltip,
+.notification:hover .tooltip,
+.search:hover .tooltip,
+.highlight-card:hover .tooltip,
+.detail-card:hover .tooltip,
+.filter-card:hover .tooltip {
+    display: block;
+}
+
+/* Make sure highlight-card and detail-card tooltips are positioned correctly */
+.highlight-card,
+.detail-card,
+.filter-card {
+    position: relative; /* for tooltip positioning */
+}
+
+/* RECOMMENDATIONS / HIGHLIGHTS */
+.main-highlight {
+    display: flex;
+    margin: 25px 0;
+    padding: 20px;
+    background-color: var(--secondaryColor);
+    border-radius: 8px;
+    color: var(--blackColor);
+    flex-direction: column;  
+}
+.highlight-desc h4 {
+    margin-bottom: 5px;
+    color: var(--blackColor);
+}
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blackColor);
+}
+
+.main-arrow ion-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.main-arrow ion-icon:hover {
+    color: var(--yellowColor);
+}
+
+.highlight-wrapper {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.highlight-card {
+    background-color: var(--whiteColor);
+    border-radius: 8px;
+    min-width: 200px;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: rgba(0,0,0,0.1) 0 2px 8px;
+}
+
+.highlight-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.highlight-card:hover {
+    transform: scale(1.05);
+}
+
+.highlight-desc h4 {
+    margin-bottom: 5px;
+    color: var(--primaryColor);
+}
+
+.highlight-desc p {
+    font-weight: 600;
+    color: var(--blackColor);
+}
+
+/* MENU FILTERS */
+.main-menus {
+    background-color: var(--greyColor);
+    padding: 1%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.filter-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+    padding-bottom: 5px;
+}
+
+.filter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    height: 90px;
+    background-color: var(--whiteColor);
+    color: var(--blackColor);
+    border-radius: 8px;
+    border: 1px solid var(--GreenColor);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.filter-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    height: 60%;
+    font-size: 24px;
+    background-color: var(--GreenColor);
+    color: var(--whiteColor);
+    border-radius: 8px;
+}
+
+.filter-card p {
+    margin-top: 4px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.filter-card:hover {
+    background-color: var(--secondaryColor);
+    color: var(--whiteColor);
+}
+
+.filter-card:hover .filter-icon {
+    background-color: var(--darkgrayColor);
+}
+
+/* ORDER SELECTION */
+.detail-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    margin-top: 20px;
+    padding-bottom: 10px;
+}
+
+.detail-card {
+    flex: 0 0 auto;
+    width: 180px;
+    background-color: var(--whiteColor);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: scale(1.05);
+}
+
+.detail-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.detail-desc {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    color: var(--GreenColor);
+}
+.add-cart {
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.add-cart:hover {
+    transform: scale(1.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px;
+        position: fixed;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .highlight-wrapper,
+    .filter-wrapper,
+    .detail-wrapper {
+        gap: 10px;
+    }
+}
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px; /* hidden by default */
+    }
+    .sidebar.active {
+        left: 0; /* visible */
+    }
+}

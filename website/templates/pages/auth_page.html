@@ -1,0 +1,78 @@
+{% extends "base.html" %}{% block title %}Authenticate{% endblock %}{% block content %} 
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/auth.css') }}">
+{% endblock %}
+
+
+
+<!-- Login Form -->
+<form id="loginForm" method="post" action="{{ url_for('auth.auth_page') }}">
+  <section id="login" class="form-container">
+    <h2>Log In</h2>
+    <input type="hidden" name="action" value="login">
+    <label>Email</label>
+    <input type="email" id="loginUser" name="email" placeholder="Enter Email" required>
+    <label>Password</label>
+    <input type="password" id="loginPass" name="password" placeholder="Enter Password" required>
+    <button type="submit">Log In</button>
+    <button type="button" class="secondary" onclick="showSignup()">Create Account</button>
+  </section>
+</form>
+
+<!-- Create Account Page -->
+<form id="signupForm" method="post" action="{{ url_for('auth.auth_page') }}">
+  <section id="signup" class="form-container hidden">
+    <h2>Create Account</h2>
+    <input type="hidden" name="action" value="signup">
+    <label>Full Name</label>
+    <input type="text" id="Fullname" name="Fullname" placeholder="Surname, First Name, Middle Initial" required>
+
+    <label>Grade & Section</label>
+    <input type="text" id="Grade" name="grade" placeholder="Grade & Section" required>
+
+    <label>Username</label>
+    <input type="text" id="Username" name="username" placeholder="Create Username" required>
+
+    <label>Email</label>
+    <input type="email" id="Email" name="email" placeholder="Enter email" required>
+
+    <label>Password</label>
+    <input type="password" id="password1" name="password1" placeholder="Create Password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" id="password2" name="password2" placeholder="Confirm Password" required>
+
+    <button type="button" onclick="showTerms()">Review Terms & Continue</button>
+    <button type="button" class="secondary" onclick="showLogin()">Back to Log In</button>
+  </section>
+</form>
+
+
+
+<!-- Terms and Conditions Page -->
+<section id="terms" class="form-container hidden">
+  <h2>Terms and Conditions</h2>
+  <p>By using the FEU Roosevelt Marikina School Canteen Ordering System, you agree to the following Terms and Conditions.</p>
+  <h4>I. Purpose of the system</h4>
+  <p>The food ordering system is created for students, teachers, and school staff to order food at the school canteen.</p>
+  <h4>II. Cancellation and Refund Policy</h4>
+  <p>Order cancellations are only allowed within a limited time after placing the order and before food preparations begin. Once the food is prepared, cancellations and refunds are not allowed, except in cases of system or seller error.</p>
+  <h4>III. Data Privacy</h4>
+  <p>Personal information collected will be used only for order processing and system improvement. User data will be handled in accordance with the school's Data Privacy Policy.</p>
+  
+  <label><input type="checkbox" id="agreeTerms"> I have read and agree to the Terms and Conditions</label>
+    <button onclick="acceptTerms()">Accept & Continue</button>
+</section>
+
+</section>
+
+
+
+
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
+
+{% endblock %}
